@@ -15,7 +15,8 @@ builder.Services.AddControllersWithViews(options =>
 });
 builder.Services.AddSingleton<HeatTransferCalculator>();
 builder.Services.AddSingleton<CalculationStore>();
-builder.Services.AddDataProtection().UseEphemeralDataProtectionProvider();
+builder.Services.AddDataProtection().PersistKeysToFileSystem(
+    new DirectoryInfo(Path.Combine(builder.Environment.ContentRootPath, "App_Data", "keys")));
 
 var app = builder.Build();
 app.UseRequestLocalization(new RequestLocalizationOptions
