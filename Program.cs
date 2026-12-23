@@ -1,5 +1,6 @@
 using System.Globalization;
 using HeatExchange.Binding;
+using Microsoft.AspNetCore.DataProtection;
 using HeatExchange.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,6 +14,8 @@ builder.Services.AddControllersWithViews(options =>
         (_, _) => "Проверьте формат числа.");
 });
 builder.Services.AddSingleton<HeatTransferCalculator>();
+builder.Services.AddSingleton<CalculationStore>();
+builder.Services.AddDataProtection().UseEphemeralDataProtectionProvider();
 
 var app = builder.Build();
 app.UseRequestLocalization(new RequestLocalizationOptions

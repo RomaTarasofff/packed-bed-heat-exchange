@@ -82,7 +82,39 @@
                         <button class="primary" type="submit">Рассчитать</button>
                         <a class="quiet" asp-action="Index">Базовый пример</a>
                     </div>
+                    <div class="save-form">
+                        <label for="VariantName">Название варианта</label>
+                        <div class="save-fields">
+                            <input asp-for="VariantName" maxlength="80" placeholder="Например, слой 3 м"
+                                   aria-describedby="variant-error" />
+                            <button class="secondary" type="submit" asp-action="Save">Сохранить</button>
+                        </div>
+                        <span asp-validation-for="VariantName" id="variant-error"></span>
+                        @if (Model.JustSaved)
+                        {
+                            <p class="saved-status" role="status">Вариант сохранён.</p>
+                        }
+                    </div>
                 </form>
+            </section>
+            <section class="panel saved" aria-labelledby="saved-title">
+                <h2 id="saved-title">Сохранённые варианты</h2>
+                @if (Model.Variants.Count == 0)
+                {
+                    <p>Пока нет сохранённых вариантов.</p>
+                }
+                else
+                {
+                    <ul>
+                        @foreach (var variant in Model.Variants)
+                        {
+                            <li>
+                                <a asp-action="Index" asp-route-variant="@variant.Id">@variant.Name</a>
+                                <span>H = @variant.Input.Height м</span>
+                            </li>
+                        }
+                    </ul>
+                }
             </section>
         </aside>
 

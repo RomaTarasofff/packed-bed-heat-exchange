@@ -88,3 +88,14 @@ tbody tr:nth-child(even) { background: #f8fafb; }
     th, td { padding: 7px 6px; }
     table { font-size: .78rem; }
 }
+
+.save-form { border-top: 1px solid var(--border); margin-top: 16px; padding-top: 14px; }
+.save-fields { display: flex; gap: 7px; }
+.save-fields input { font-size: .88rem; }
+.saved-status { font-size: .82rem; color: var(--accent); margin-top: 6px; }
+.saved p { color: var(--muted); font-size: .87rem; margin-top: 9px; }
+.saved ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.saved li { display: flex; gap: 5px 12px; align-items: baseline; flex-wrap: wrap; justify-content: space-between; padding: 7px 0; }
+.saved li + li { border-top: 1px solid var(--border); }
+.saved li a { font-size: .9rem; overflow-wrap: anywhere; min-width: 0; }
+.saved li span { color: var(--muted); font-size: .8rem; }
