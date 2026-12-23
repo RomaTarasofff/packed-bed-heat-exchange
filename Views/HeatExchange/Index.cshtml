@@ -1,0 +1,107 @@
+@model CalculatorPage
+<main class="shell">
+    <header class="page-header">
+        <h1>Теплообмен в противоточном слое</h1>
+        <p>Материал движется сверху вниз, газ — снизу вверх. Глубина отсчитывается от верхней границы слоя.</p>
+    </header>
+
+    <div class="workspace">
+        <aside class="sidebar" aria-label="Исходные данные">
+            <section class="panel parameters" aria-labelledby="input-title">
+                <h2 id="input-title">Исходные данные</h2>
+                <form asp-action="Index" method="post">
+                    <fieldset>
+                        <legend>Слой и параметры расчёта</legend>
+                        <div class="field-grid">
+                            <div>
+                                <label asp-for="Input.Height"></label>
+                                <input asp-for="Input.Height" type="text" inputmode="decimal" aria-describedby="height-error" />
+                                <span asp-validation-for="Input.Height" id="height-error"></span>
+                            </div>
+                            <div>
+                                <label asp-for="Input.ShaftDiameter"></label>
+                                <input asp-for="Input.ShaftDiameter" type="text" inputmode="decimal" />
+                                <span asp-validation-for="Input.ShaftDiameter"></span>
+                            </div>
+                            <div>
+                                <label asp-for="Input.HeatTransfer"></label>
+                                <input asp-for="Input.HeatTransfer" type="text" inputmode="decimal" />
+                                <span asp-validation-for="Input.HeatTransfer"></span>
+                            </div>
+                            <div>
+                                <label asp-for="Input.Intervals"></label>
+                                <input asp-for="Input.Intervals" type="text" inputmode="numeric" />
+                                <span asp-validation-for="Input.Intervals"></span>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Материал</legend>
+                        <div class="field-grid">
+                            <div>
+                                <label asp-for="Input.MaterialInlet"></label>
+                                <input asp-for="Input.MaterialInlet" type="text" inputmode="decimal" />
+                                <span asp-validation-for="Input.MaterialInlet"></span>
+                            </div>
+                            <div>
+                                <label asp-for="Input.MaterialFlow"></label>
+                                <input asp-for="Input.MaterialFlow" type="text" inputmode="decimal" />
+                                <span asp-validation-for="Input.MaterialFlow"></span>
+                            </div>
+                            <div class="wide">
+                                <label asp-for="Input.MaterialCapacity"></label>
+                                <input asp-for="Input.MaterialCapacity" type="text" inputmode="decimal" />
+                                <span asp-validation-for="Input.MaterialCapacity"></span>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Газ</legend>
+                        <div class="field-grid">
+                            <div>
+                                <label asp-for="Input.GasInlet"></label>
+                                <input asp-for="Input.GasInlet" type="text" inputmode="decimal" />
+                                <span asp-validation-for="Input.GasInlet"></span>
+                            </div>
+                            <div>
+                                <label asp-for="Input.GasVelocity"></label>
+                                <input asp-for="Input.GasVelocity" type="text" inputmode="decimal" />
+                                <span asp-validation-for="Input.GasVelocity"></span>
+                            </div>
+                            <div class="wide">
+                                <label asp-for="Input.GasCapacity"></label>
+                                <input asp-for="Input.GasCapacity" type="text" inputmode="decimal" />
+                                <span asp-validation-for="Input.GasCapacity"></span>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <div class="actions">
+                        <button class="primary" type="submit">Рассчитать</button>
+                        <a class="quiet" asp-action="Index">Базовый пример</a>
+                    </div>
+                </form>
+            </section>
+        </aside>
+
+        <div class="results">
+            @if (Model.Result is { } result)
+            {
+                <partial name="_Results" model="result" />
+            }
+            else
+            {
+                <section class="panel empty" role="status">
+                    <h2>Проверьте исходные данные</h2>
+                    <p>Исправьте отмеченные поля и повторите расчёт.</p>
+                </section>
+            }
+        </div>
+    </div>
+</main>
+
+@section Scripts {
+    <script src="~/js/charts.js" asp-append-version="true" defer></script>
+}

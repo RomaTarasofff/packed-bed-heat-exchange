@@ -1,0 +1,81 @@
+@model CalculationResult
+@using System.Text.Json
+@functions {
+    string Number(double value, int decimals = 2)
+    {
+        if (value != 0 && Math.Abs(value) < Math.Pow(10, -decimals))
+        {
+            return value.ToString("0.##E+0");
+        }
+
+        return value.ToString($"F{decimals}");
+    }
+}
+
+<dl class="metrics" aria-label="Итоги расчёта">
+    <div class="panel">
+        <dt>Материал на выходе</dt>
+        <dd><span class="metric-value">@Number(Model.Points[^1].MaterialTemperature) <small>°C</small></span><span class="metric-note">У нижней границы</span></dd>
+    </div>
+    <div class="panel">
+        <dt>Газ на выходе</dt>
+        <dd><span class="metric-value">@Number(Model.Points[0].GasTemperature) <small>°C</small></span><span class="metric-note">У верхней границы</span></dd>
+    </div>
+    <div class="panel">
+        <dt>Тепловой поток от материала</dt>
+        <dd><span class="metric-value">@Number(Model.MaterialPower) <small>кВт</small></span><span class="metric-note">По газу @Number(Model.GasPower) кВт</span></dd>
+    </div>
+</dl>
+
+<section class="panel chart-panel" aria-labelledby="profiles-title">
+    <h2 id="profiles-title">Температуры по глубине слоя</h2>
+    <ul class="legend">
+        <li><span class="material-line"></span>Материал</li>
+        <li><span class="gas-line"></span>Газ</li>
+    </ul>
+    <div class="chart-frame">
+        <canvas id="temperature-chart" role="img" aria-label="График температур материала и газа. Значения приведены в таблице ниже."></canvas>
+        <div class="chart-tooltip" hidden></div>
+    </div>
+</section>
+<section class="panel chart-panel" aria-labelledby="difference-title">
+    <h2 id="difference-title">Разность температур</h2>
+    <ul class="legend"><li><span class="difference-line"></span>Материал − газ</li></ul>
+    <div class="chart-frame">
+        <canvas id="difference-chart" role="img" aria-label="График разности температур. Значения приведены в таблице ниже."></canvas>
+        <div class="chart-tooltip" hidden></div>
+    </div>
+</section>
+<section class="panel table-panel" aria-labelledby="table-title">
+    <div class="table-heading">
+        <h2 id="table-title">Температуры по сечениям</h2>
+        <p>Сечений: @Model.Points.Count</p>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="table-title">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Глубина y, м</th>
+                    <th scope="col">Материал, °C</th>
+                    <th scope="col">Газ, °C</th>
+                    <th scope="col">Разность, К</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var point in Model.Points)
+                {
+                    <tr>
+                        <th scope="row">@Number(point.Depth, 3)</th>
+                        <td>@Number(point.MaterialTemperature)</td>
+                        <td>@Number(point.GasTemperature)</td>
+                        <td>@Number(point.Difference)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<script id="profile-data" type="application/json">
+    @Html.Raw(JsonSerializer.Serialize(Model.Points, JsonSerializerOptions.Web))
+</script>
